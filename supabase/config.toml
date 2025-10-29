@@ -1,0 +1,10 @@
+project_id = "lfshjfdkstjhxbykjhos"
+
+[functions.process-sensor-data]
+verify_jwt = false
+
+[functions.generate-dashboard-analytics] 
+verify_jwt = false
+
+[functions.emergency-alert-processor]
+verify_jwt = false

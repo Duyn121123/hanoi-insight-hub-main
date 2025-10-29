@@ -1,0 +1,20 @@
+# Temporary debug banner styles
+noscript {
+  display: none !important;
+}
+#js-debug {
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  z-index: 999999;
+  max-height: 200px;
+  overflow: auto;
+}

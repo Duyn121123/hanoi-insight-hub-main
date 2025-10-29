@@ -1,0 +1,354 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hệ thống thiết kế cho Smart Hanoi - Ứng dụng quản lý thông minh thành phố Hà Nội
+Sử dụng màu sắc truyền thống của Hà Nội: Đỏ cờ, Vàng sao, Xanh sông Hồng
+Phong cách thiết kế hiện đại kết hợp bản sắc văn hóa Việt Nam
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Nền trắng tinh khiết như lụa Hà Đông */
+    --background: 0 0% 99%;
+    --foreground: 220 15% 15%;
+
+    /* Card colors - Màu giấy dó truyền thống */
+    --card: 40 15% 98%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 40 15% 98%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Màu chính - Xanh dương chính thức Hà Nội từ hanoi.gov.vn */
+    --primary: 210 100% 40%;
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 210 100% 50%;
+    --primary-dark: 210 100% 30%;
+    --primary-glow: 210 100% 60%;
+
+    /* Màu phụ - Đỏ cờ cho các điểm nhấn quan trọng */
+    --secondary: 0 85% 55%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Màu accent - Xanh nhạt cho highlight */
+    --accent: 210 60% 95%;
+    --accent-foreground: 210 100% 35%;
+
+    /* Muted colors - Màu xám tro như gốm sứ Bát Tràng */
+    --muted: 40 10% 94%;
+    --muted-foreground: 220 15% 55%;
+
+    /* Status colors */
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --warning: 40 95% 55%;
+    --warning-foreground: 40 15% 15%;
+
+    --success: 120 85% 35%;
+    --success-foreground: 0 0% 98%;
+
+    /* Border và input - Màu nhạt của lụa tằm */
+    --border: 40 15% 88%;
+    --input: 40 15% 90%;
+    --ring: 0 75% 55%;
+
+    /* Border radius - Bo góc theo phong cách kiến trúc Hà Nội */
+    --radius: 0.875rem;
+
+    /* Gradients mang đậm chất Hà Nội */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 40%), hsl(210 100% 50%));
+    --gradient-secondary: linear-gradient(135deg, hsl(0 85% 55%), hsl(0 85% 65%));
+    --gradient-hero: linear-gradient(135deg, hsl(210 100% 30%), hsl(210 100% 40%) 40%, hsl(210 100% 60%) 80%);
+    --gradient-hanoi: linear-gradient(45deg, hsl(210 100% 40%) 0%, hsl(0 85% 55%) 30%, hsl(210 60% 95%) 70%);
+    --gradient-sunset: linear-gradient(180deg, hsl(25 100% 75%) 0%, hsl(var(--primary)) 50%, hsl(var(--primary-dark)) 100%);
+    --gradient-hanoi-bg: linear-gradient(135deg, 
+      hsl(210 100% 40% / 0.03) 0%,
+      hsl(0 85% 55% / 0.05) 25%,
+      hsl(45 100% 50% / 0.03) 50%,
+      hsl(120 40% 60% / 0.04) 75%,
+      hsl(210 100% 40% / 0.03) 100%
+    );
+    --gradient-water: linear-gradient(45deg, 
+      hsl(195 100% 50% / 0.05) 0%,
+      hsl(200 100% 60% / 0.03) 50%,
+      hsl(190 100% 55% / 0.04) 100%
+    );
+    
+    /* Shadows - Bóng đổ tinh tế như ánh sáng chiều Hà Nội */
+    --shadow-soft: 0 2px 12px -3px hsl(var(--primary) / 0.12);
+    --shadow-medium: 0 8px 30px -6px hsl(var(--primary) / 0.18);
+    --shadow-large: 0 25px 60px -15px hsl(var(--primary) / 0.25);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+    --shadow-elegant: 0 10px 40px -10px hsl(var(--primary) / 0.2);
+
+    
+    /* Animations - Chuyển động uyển chuyển như múa rối nước */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-elegant: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 5% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 240 4% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 240 4% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 100% 50%;
+    --primary-foreground: 240 5% 6%;
+
+    --secondary: 0 85% 60%;
+    --secondary-foreground: 0 0% 98%;
+
+    --accent: 240 5% 15%;
+    --accent-foreground: 210 40% 98%;
+
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 65%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --warning: 40 95% 60%;
+    --warning-foreground: 40 15% 15%;
+
+    --success: 120 85% 40%;
+    --success-foreground: 0 0% 98%;
+
+    --border: 240 6% 20%;
+    --input: 240 6% 20%;
+    --ring: 210 100% 50%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 94.1%;
+    --sidebar-primary-foreground: 240 5.9% 10%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Custom Mapbox Popup Styles */
+.mapboxgl-popup {
+  z-index: 50 !important;
+  
+  .mapboxgl-popup-content {
+    padding: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    max-width: 400px !important;
+  }
+
+  .mapboxgl-popup-tip {
+    border-top-color: hsl(var(--background)) !important;
+  }
+
+  .mapboxgl-popup-close-button {
+    font-size: 16px !important;
+    padding: 8px !important;
+    color: hsl(var(--muted-foreground)) !important;
+    right: 8px !important;
+    top: 8px !important;
+  }
+
+  .mapboxgl-popup-close-button:hover {
+    background-color: hsl(var(--muted)) !important;
+    border-radius: 4px !important;
+    color: hsl(var(--foreground)) !important;
+  }
+
+  /* Dark mode - Đêm Hà Nội với ánh đèn vàng ấm */
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 40 15% 92%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 40 15% 92%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 40 15% 92%;
+
+    --primary: 0 75% 65%;
+    --primary-foreground: 220 25% 8%;
+    --primary-light: 15 85% 75%;
+    --primary-dark: 350 85% 55%;
+    --primary-glow: 20 100% 80%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 45 85% 75%;
+
+    --accent: 195 35% 25%;
+    --accent-foreground: 195 65% 85%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 65%;
+
+    --destructive: 0 85% 70%;
+    --destructive-foreground: 220 25% 8%;
+
+    --warning: 40 95% 65%;
+    --warning-foreground: 220 25% 8%;
+
+    --success: 120 85% 45%;
+    --success-foreground: 220 25% 8%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 20%;
+    --ring: 0 75% 65%;
+
+    /* Sidebar colors for dark mode */
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 40 15% 88%;
+    --sidebar-primary: 0 75% 65%;
+    --sidebar-primary-foreground: 220 25% 8%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 40 15% 88%;
+    --sidebar-border: 220 15% 22%;
+    --sidebar-ring: 0 75% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    scroll-behavior: smooth;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Enhanced Animations for Analytics */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+    25% { transform: translateY(-5px) translateX(2px) rotate(1deg); }
+    50% { transform: translateY(-10px) translateX(0px) rotate(0deg); }
+    75% { transform: translateY(-5px) translateX(-2px) rotate(-1deg); }
+  }
+
+  @keyframes glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+  }
+
+  @keyframes fade-in {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes hanoi-pulse {
+    0%, 100% { 
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% { 
+      transform: scale(1.05);
+      opacity: 1;
+    }
+  }
+
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  .animate-hanoi-pulse {
+    animation: hanoi-pulse 4s ease-in-out infinite;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(145deg, hsl(var(--background)), hsl(var(--card)));
+    border: 1px solid hsl(var(--border));
+    transition: all 0.3s ease;
+  }
+
+  .gradient-border:hover {
+    box-shadow: 0 8px 25px -5px hsl(var(--primary) / 0.1);
+    border-color: hsl(var(--primary) / 0.3);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-elegant {
+    box-shadow: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+  }
+
+  .shadow-medium {
+    box-shadow: 0 4px 15px -3px hsl(var(--foreground) / 0.1);
+  }
+
+  .transition-elegant {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-hanoi {
+    background: var(--gradient-hanoi);
+  }
+
+  .bg-gradient-hanoi-bg {
+    background: var(--gradient-hanoi-bg);
+  }
+
+  .bg-gradient-water {
+    background: var(--gradient-water);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+}
